@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pure_sync_log_tree" model="ir.ui.view">
+        <field name="name">pure.sync.log.tree</field>
+        <field name="model">pure.sync.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0"
+                  decoration-success="status == 'success'"
+                  decoration-danger="status == 'failed'"
+                  decoration-muted="status == 'skipped'">
+                <field name="create_date"/>
+                <field name="reference"/>
+                <field name="direction"/>
+                <field name="operation"/>
+                <field name="status" widget="badge"/>
+                <field name="sale_order_id"/>
+                <field name="source_database" optional="hide"/>
+                <field name="source_order_id" optional="hide"/>
+                <field name="duration_ms" optional="hide"/>
+                <field name="message"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pure_sync_log_form" model="ir.ui.view">
+        <field name="name">pure.sync.log.form</field>
+        <field name="model">pure.sync.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="reference"/>
+                        <h1><field name="reference"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="direction"/>
+                            <field name="operation"/>
+                            <field name="status" widget="badge"/>
+                        </group>
+                        <group>
+                            <field name="sale_order_id"/>
+                            <field name="source_database"/>
+                            <field name="source_order_id"/>
+                            <field name="duration_ms"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="message"/>
+                    </group>
+                    <notebook groups="base.group_system">
+                        <page string="Request">
+                            <field name="request_payload" nolabel="1"/>
+                        </page>
+                        <page string="Response">
+                            <field name="response_payload" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pure_sync_log_search" model="ir.ui.view">
+        <field name="name">pure.sync.log.search</field>
+        <field name="model">pure.sync.log</field>
+        <field name="arch" type="xml">
+            <search string="Synchronization Logs">
+                <field name="reference"/>
+                <field name="sale_order_id"/>
+                <field name="source_database"/>
+                <field name="status"/>
+                <field name="direction"/>
+                <filter string="Failed"
+                        name="failed"
+                        domain="[('status', '=', 'failed')]"/>
+                <filter string="Success"
+                        name="success"
+                        domain="[('status', '=', 'success')]"/>
+                <separator/>
+                <filter string="Outgoing"
+                        name="outgoing"
+                        domain="[('direction', '=', 'outgoing')]"/>
+                <filter string="Incoming"
+                        name="incoming"
+                        domain="[('direction', '=', 'incoming')]"/>
+                <separator/>
+                <filter string="Status"
+                        name="group_status"
+                        context="{'group_by': 'status'}"/>
+                <filter string="Direction"
+                        name="group_direction"
+                        context="{'group_by': 'direction'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pure_sync_log" model="ir.actions.act_window">
+        <field name="name">Synchronization Logs</field>
+        <field name="res_model">pure.sync.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pure_sync_log_search"/>
+        <field name="context">{'search_default_failed': 0}</field>
+    </record>
+</odoo>

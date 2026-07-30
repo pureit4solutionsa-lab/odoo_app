@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_pure_sync" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.pure.sync</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="PureSync" name="pure_sync" groups="base.group_system">
+                    <block title="Server Role" name="pure_sync_role">
+                        <setting string="PureSync role"
+                                 help="Choose whether this database sends, receives, or performs both roles.">
+                            <field name="pure_sync_mode"/>
+                        </setting>
+                    </block>
+
+                    <block title="Secure Connection" name="pure_sync_connection">
+                        <setting string="Target server"
+                                 help="Connection used when this database sends records.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="pure_sync_target_url" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_target_url"
+                                           placeholder="https://target.example.com"
+                                           class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_target_db" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_target_db" class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_target_login" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_target_login" class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_target_password" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_target_password"
+                                           password="True"
+                                           class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_endpoint" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_endpoint" class="oe_inline"/>
+                                </div>
+                            </div>
+                        </setting>
+
+                        <setting string="Security tokens"
+                                 help="The source outbound token must match the target inbound token.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="pure_sync_outbound_token" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_outbound_token"
+                                           password="True"
+                                           class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_inbound_token" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_inbound_token"
+                                           password="True"
+                                           class="oe_inline"/>
+                                </div>
+                                <button name="action_generate_token"
+                                        string="Generate Token"
+                                        type="object"
+                                        class="btn-secondary mt16"
+                                        icon="fa-key"/>
+                            </div>
+                        </setting>
+
+                        <setting string="Connection policy">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="pure_sync_timeout" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_timeout" class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_verify_ssl" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_verify_ssl"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_allow_http" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_allow_http"/>
+                                </div>
+                                <button name="action_test_pure_sync_connection"
+                                        string="Test Connection"
+                                        type="object"
+                                        class="btn-primary mt16"
+                                        icon="fa-plug"/>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Workflow" name="pure_sync_workflow">
+                        <setting string="Delivered stages"
+                                 help="Comma-separated source delivery stage names that complete delivery and create an invoice.">
+                            <field name="pure_sync_delivered_stages"
+                                   placeholder="delivered,done,تم التسليم,تم التوصيل"/>
+                        </setting>
+                        <setting string="Post invoices automatically">
+                            <field name="pure_sync_post_invoices"/>
+                        </setting>
+                        <setting string="Register source payments">
+                            <field name="pure_sync_register_payments"/>
+                        </setting>
+                        <setting string="Apply source taxes only for UAE">
+                            <field name="pure_sync_uae_tax_only"/>
+                        </setting>
+                        <setting string="Fallback payment journal">
+                            <field name="pure_sync_fallback_journal"/>
+                        </setting>
+                    </block>
+
+                    <block title="Batch Processing" name="pure_sync_batch">
+                        <setting string="Date range"
+                                 help="Inclusive sales order date range used by the scheduled batch.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="pure_sync_date_from" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_date_from"
+                                           widget="date"
+                                           class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_date_to" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_date_to"
+                                           widget="date"
+                                           class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="pure_sync_batch_size" class="col-lg-4 o_light_label"/>
+                                    <field name="pure_sync_batch_size" class="oe_inline"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

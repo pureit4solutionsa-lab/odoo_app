@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pure_sync_log_user,pure.sync.log user,model_pure_sync_log,pure_sync.group_pure_sync_user,1,0,0,0
+access_pure_sync_log_manager,pure.sync.log manager,model_pure_sync_log,pure_sync.group_pure_sync_manager,1,1,1,1

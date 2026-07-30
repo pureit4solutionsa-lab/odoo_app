@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_pure_sync_configuration" model="ir.actions.act_window">
+        <field name="name">PureSync Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'pure_sync'}</field>
+    </record>
+
+    <menuitem id="menu_pure_sync_root"
+              name="PureSync"
+              sequence="45"
+              groups="pure_sync.group_pure_sync_user"
+              web_icon="pure_sync,static/description/icon.png"/>
+
+    <menuitem id="menu_pure_sync_logs"
+              name="Synchronization Logs"
+              parent="menu_pure_sync_root"
+              action="action_pure_sync_log"
+              sequence="10"
+              groups="pure_sync.group_pure_sync_user"/>
+
+    <menuitem id="menu_pure_sync_configuration"
+              name="Configuration"
+              parent="menu_pure_sync_root"
+              action="action_pure_sync_configuration"
+              sequence="90"
+              groups="base.group_system"/>
+</odoo>

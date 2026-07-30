@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_pure_sync" model="ir.ui.view">
+        <field name="name">sale.order.form.pure.sync</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_send_to_pure_sync"
+                        string="Send with PureSync"
+                        type="object"
+                        class="oe_highlight"
+                        icon="fa-refresh"
+                        groups="pure_sync.group_pure_sync_user"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_pure_sync_logs"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-exchange"
+                        groups="pure_sync.group_pure_sync_user">
+                    <field name="pure_sync_log_count"
+                           widget="statinfo"
+                           string="PureSync Logs"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="PureSync"
+                      name="pure_sync"
+                      groups="pure_sync.group_pure_sync_user">
+                    <group>
+                        <group>
+                            <field name="pure_sync_sent"/>
+                            <field name="pure_sync_sent_date"/>
+                            <field name="pure_sync_last_status" widget="badge"/>
+                        </group>
+                        <group>
+                            <field name="pure_sync_source_database"/>
+                            <field name="pure_sync_source_order_id"/>
+                        </group>
+                    </group>
+                    <field name="pure_sync_last_message"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
